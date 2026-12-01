@@ -90,6 +90,7 @@ window.onload = () => {
     }
 
     formatDialogs()
+    checkNavActivation()
 
     // Adds image viewer
     document.body.appendChild(imgView)
@@ -177,3 +178,15 @@ document.onkeydown = function(e) {
         window.location.href = beginUrl + prevPage
     } 
 }
+
+// Checks when the user reaches the bottom of the page
+function checkNavActivation() {
+    if (document.body.scrollHeight - window.scrollY - window.innerHeight < 100) {
+        nav.className = "active"
+    } else {
+        nav.className = ""
+    }
+}
+window.addEventListener("scroll", function(e) {
+    checkNavActivation()
+});
